@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b35">
+<title>Sabarimala Team Invitation</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:22px;min-height:100vh;display:grid;
+ place-items:center;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#eaf3e9,#f8f5e9);
+ color:#203328
+}
+.card{
+ width:100%;max-width:480px;background:white;
+ border-radius:22px;padding:30px 24px;text-align:center;
+ box-shadow:0 12px 36px #173d2820
+}
+.mark{font-size:48px}
+h1{color:#174b35;font-size:27px}
+h2{font-size:21px}
+.description{line-height:1.6;color:#5d6c62}
+.code{
+ background:#eef5ed;color:#174b35;padding:18px;
+ border-radius:12px;font-size:28px;font-weight:bold;
+ letter-spacing:4px;margin:18px 0;word-break:break-word
+}
+button,.download{
+ display:block;width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:12px;font-size:16px;
+ font-weight:bold;text-decoration:none;cursor:pointer
+}
+button{background:#174b35;color:white}
+.download{background:#e9a83b;color:#203328}
+.note{font-size:13px;color:#68756c;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="mark">🙏</div>
+ <h1>Swamiye Saranam Ayyappa!</h1>
+ <h2>You are invited to Sabarimala Team</h2>
+ <p class="description">Join our team to share updates, devotional songs, trip information and group activities.</p>
+ <p>Your invitation code</p>
+ <div class="code" id="code">Loading...</div>
+ <button onclick="copyCode()">Copy Invitation Code</button>
+ <a class="download" href="https://cmtvvhqftrtllctgrmlj.supabase.co/storage/v1/object/public/app-releases/sabarimala-team/latest/sabarimala-team.apk">Download Sabarimala Team App</a>
+ <p class="note">After installing the app, register with your mobile number or email, verify your account and enter the invitation code to join the team.</p>
+ <p class="note" id="message"></p>
+</div>
+<script>
+const code=new URLSearchParams(location.search).get("code")||"";
+document.getElementById("code").textContent=code||"No code provided";
+async function copyCode(){
+ if(!code){document.getElementById("message").textContent="No invitation code found.";return;}
+ try{
+  await navigator.clipboard.writeText(code);
+  document.getElementById("message").textContent="Invitation code copied!";
+ }catch(e){
+  document.getElementById("message").textContent="Please copy the code manually: "+code;
+ }
+}
+</script>
+</body>
+</html>
